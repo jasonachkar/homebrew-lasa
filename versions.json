@@ -5,6 +5,20 @@
     "aliases": [
       "latest",
       "current"
+    ],
+    "routes": [
+      "/",
+      "/404.html",
+      "/cli-reference/",
+      "/compatibility/",
+      "/custom-rules/",
+      "/data-and-privacy/",
+      "/installation/",
+      "/operations/",
+      "/product-guide/",
+      "/results/",
+      "/secureobs/",
+      "/troubleshooting/"
     ]
   }
 ]
