@@ -1,18 +1,18 @@
 class Lasa < Formula
   desc "Scoped read-only Linux attack surface analyzer"
   homepage "https://github.com/jasonachkar/lasa"
-  version "0.3.0"
+  version "0.4.0"
   license "MIT"
   depends_on :linux
 
   on_linux do
     on_intel do
-      url "https://github.com/jasonachkar/lasa/releases/download/v0.3.0/lasa-0.3.0-linux-amd64.tar.gz"
-      sha256 "e800f902c6b0c971b4d9c27c43ae68fa4af5f4fcd88e1d70a2ae8253880b9028"
+      url "https://github.com/jasonachkar/lasa/releases/download/v0.4.0/lasa-0.4.0-linux-amd64.tar.gz"
+      sha256 "0106afb83bfe3cdcb13ae396be2bf44cb1c64e77711c50669f0341817a263cf2"
     end
     on_arm do
-      url "https://github.com/jasonachkar/lasa/releases/download/v0.3.0/lasa-0.3.0-linux-arm64.tar.gz"
-      sha256 "fa1977a675087acc19dc2ee0840aa1222897cf2c5621c54bb20c0785887c24c9"
+      url "https://github.com/jasonachkar/lasa/releases/download/v0.4.0/lasa-0.4.0-linux-arm64.tar.gz"
+      sha256 "05738f71c0527be9dc42f32b29644e3cbf671062805f52c0460fda9fc0f35d2d"
     end
   end
 
