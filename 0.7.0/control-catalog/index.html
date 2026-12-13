@@ -1,0 +1,1779 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Security Control Catalog | LASA</title><link rel="canonical" href="https://lasa.secureobs.com/0.7.0/control-catalog/"/><link rel="sitemap" href="/0.7.0/sitemap-index.xml"/><link rel="shortcut icon" href="/0.7.0/assets/logo.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.11"/><meta name="generator" content="Starlight v0.42.10"/><meta property="og:title" content="Security Control Catalog"/><meta property="og:type" content="article"/><meta property="og:url" content="https://lasa.secureobs.com/0.7.0/control-catalog/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Install LASA, scan a Linux system, and review the findings and collection coverage."/><meta property="og:site_name" content="LASA"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Install LASA, scan a Linux system, and review the findings and collection coverage."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/0.7.0/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/0.7.0/_astro/middleware.B2Y63nr2.css"><style>@layer starlight.components{.card:where(.astro-oag6qnet){--sl-card-border:var(--sl-color-purple);--sl-card-bg:var(--sl-color-purple-low);border:1px solid var(--sl-color-gray-5);background-color:var(--sl-color-black);flex-direction:column;gap:clamp(.5rem,.125rem + 1vw,1rem);padding:clamp(1rem,.125rem + 3vw,2.5rem)}.card:where(.astro-oag6qnet):nth-child(4n+1){--sl-card-border:var(--sl-color-orange);--sl-card-bg:var(--sl-color-orange-low)}.card:where(.astro-oag6qnet):nth-child(4n+3){--sl-card-border:var(--sl-color-green);--sl-card-bg:var(--sl-color-green-low)}.card:where(.astro-oag6qnet):nth-child(4n+4){--sl-card-border:var(--sl-color-red);--sl-card-bg:var(--sl-color-red-low)}.card:where(.astro-oag6qnet):nth-child(4n+5){--sl-card-border:var(--sl-color-blue);--sl-card-bg:var(--sl-color-blue-low)}.title:where(.astro-oag6qnet){font-weight:600;font-size:var(--sl-text-h4);color:var(--sl-color-white);line-height:var(--sl-line-height-headings);align-items:center;gap:1rem}.card:where(.astro-oag6qnet) .icon:where(.astro-oag6qnet){border:1px solid var(--sl-card-border);background-color:var(--sl-card-bg);border-radius:.25rem;flex-shrink:0;padding:.2em}.card:where(.astro-oag6qnet) .body:where(.astro-oag6qnet){font-size:clamp(var(--sl-text-sm), calc(.5rem + 1vw), var(--sl-text-body));margin:0}.card-grid:where(.astro-7qmvx3iy){grid-template-columns:100%;gap:1rem;display:grid}.card-grid:where(.astro-7qmvx3iy)>*{margin-top:0!important}@media (width>=50rem){.card-grid:where(.astro-7qmvx3iy){grid-template-columns:1fr 1fr;gap:1.5rem}.stagger:where(.astro-7qmvx3iy){--stagger-height:5rem;padding-bottom:var(--stagger-height)}.stagger:where(.astro-7qmvx3iy)>:nth-child(2n){transform:translateY(var(--stagger-height))}}.sl-link-card:where(.astro-zaaezwya){border:1px solid var(--sl-color-gray-5);box-shadow:var(--sl-shadow-sm);border-radius:.5rem;grid-template-columns:1fr auto;gap:.5rem;padding:1rem;display:grid;position:relative}a:where(.astro-zaaezwya){line-height:var(--sl-line-height-headings);text-decoration:none}a:where(.astro-zaaezwya):before{content:"";position:absolute;inset:0}.stack:where(.astro-zaaezwya){flex-direction:column;gap:.5rem}.title:where(.astro-zaaezwya){color:var(--sl-color-white);font-weight:600;font-size:var(--sl-text-lg)}.description:where(.astro-zaaezwya){color:var(--sl-color-gray-3);line-height:1.5}.icon:where(.astro-zaaezwya){color:var(--sl-color-gray-3)}.sl-link-card:where(.astro-zaaezwya):hover{background:var(--sl-color-gray-7,var(--sl-color-gray-6));border-color:var(--sl-color-gray-2)}.sl-link-card:where(.astro-zaaezwya):hover .icon:where(.astro-zaaezwya){color:var(--sl-color-white)}}
+@layer starlight.components{svg:where(.astro-hkc32dio){color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{starlight-tabs:where(.astro-scn3uvmv){display:block}.tablist-wrapper:where(.astro-scn3uvmv){overflow-x:auto}:where(.astro-scn3uvmv)[role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab:where(.astro-scn3uvmv){display:flex}.tab:where(.astro-scn3uvmv)>:where(.astro-scn3uvmv)[role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab:where(.astro-scn3uvmv) :where(.astro-scn3uvmv)[role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper:where(.astro-scn3uvmv)~[role=tabpanel]{margin-top:1rem}}
+</style><script type="module" src="/0.7.0/_astro/page.cNngjUgL.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">Skip to main content</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="lasa-header astro-nen7h5rs"><div class="header astro-by6fddyj"><div class="title-wrapper sl-flex astro-by6fddyj"><a href="/0.7.0/" class="site-title sl-flex astro-6rvad3va"><img class="astro-6rvad3va" alt src="/0.7.0/_astro/logo.CI3wyano.svg" width="48" height="48"><span class="astro-6rvad3va" translate="no">LASA</span></a></div><div class="sl-flex print:hidden astro-by6fddyj"><site-search class="astro-by6fddyj astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">Cancel</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/0.7.0/_astro/Search.astro_astro_type_script_index_0_lang.CJXYeyau.js"></script><script type="module">var e=document.querySelector(`site-search dialog`),t=document.querySelector(`site-search [data-open-modal]`);if(e&&t){let n=t.getAttribute(`aria-label`),r=matchMedia(`(min-width: 50rem)`),i=()=>{let e=[...t.querySelectorAll(`kbd > kbd`)].map(e=>e.textContent?.trim()).filter(Boolean);t.setAttribute(`aria-label`,r.matches&&e.length?[n,...e].join(` `):n)};i(),r.addEventListener(`change`,i);let a=new MutationObserver(()=>{let t=e.querySelector(`input`);t&&(a.disconnect(),e.open&&t.focus())});e.querySelector(`input`)||a.observe(e,{childList:!0,subtree:!0}),e.addEventListener(`close`,()=>{document.activeElement===document.body&&t.focus()})}</script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-by6fddyj"><div class="sl-flex social-icons astro-by6fddyj"><lasa-version-select data-version="0.7.0" class="astro-jcjov46q"><select aria-label="Documentation version" disabled class="astro-jcjov46q"><option value="0.7.0" class="astro-jcjov46q">0.7.0</option></select></lasa-version-select><script type="module">var e,t=class extends HTMLElement{async connectedCallback(){let t=this.querySelector(`select`),n=this.dataset.version;if(!t||!n)return;let r=await(e??=fetch(`/versions.json`).then(e=>e.ok?e.json():[]).catch(()=>[]));for(let{version:e,title:i}of r)/^(?:\d+\.\d+\.\d+|preview)$/.test(e)&&(e===n?t.options[0].text=i:t.add(new Option(i,e)));t.disabled=!r.length,t.addEventListener(`change`,()=>{let e=r.find(({version:e})=>e===t.value);if(!e)return;let i=new URL(location.href),a=i.pathname.slice(n.length+1).replace(/\/index\.html$/,`/`),o=e.routes?.includes(a);i.pathname=`/${e.version}${o?a:`/`}`,o||(i.hash=``),location.assign(i)})}};customElements.define(`lasa-version-select`,t);</script><a href="https://github.com/jasonachkar/lasa" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">Source code</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">Select theme</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">Dark</option><option value="light" class="astro-2z5xp7gb">Light</option><option value="auto" selected class="astro-2z5xp7gb">Auto</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></div></header><nav class="sidebar print:hidden astro-yntsjkba" aria-label="Main"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-r2osgdlg"><svg aria-hidden="true" class="open-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-r2osgdlg">Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-yntsjkba"><div class="sidebar-content sl-flex astro-yntsjkba"><sl-sidebar-state-persist data-hash="1guiviw" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Start here</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.7.0/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Welcome</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/product-guide/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Product guide</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/installation/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Install LASA</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Scanning</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.7.0/standard-scan/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Standard scan</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/deep-scan/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Deep scan</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/container-scan/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Container scan</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/wsl-security/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">WSL security</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/runtime-sensor/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Runtime sensor</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/custom-scan-configuration/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Custom scan configuration</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Security assessment</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.7.0/security-assessment/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Assessment &amp; strict verdicts</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/baselines/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Baselines &amp; custom policies</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/control-catalog/" aria-current="page" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Security control catalog</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/vulnerability-scanning/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Offline vulnerability scanning</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Investigating findings</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.7.0/results/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Understanding findings</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/interactive-explorer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Interactive explorer</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/attack-path-visualization/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Attack-path visualization</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/risk-scoring/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Risk scoring</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/evidence-and-explanations/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Evidence and explanations</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/comparing-snapshots/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Comparing snapshots</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/exporting-reports/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Exporting reports</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Operate and extend</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.7.0/cli-reference/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">CLI reference</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/operations/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Operate and deploy</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/custom-rules/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Write custom rules</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/troubleshooting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Troubleshoot</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Trust and scope</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/0.7.0/data-and-privacy/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Collection, access and privacy</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/compatibility/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Compatibility and limits</span></a></li><li class="astro-rmhv4bp6"><a href="/0.7.0/secureobs/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">SecureObs and local exports</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"><lasa-version-select data-version="0.7.0" class="astro-jcjov46q"><select aria-label="Documentation version" disabled class="astro-jcjov46q"><option value="0.7.0" class="astro-jcjov46q">0.7.0</option></select></lasa-version-select><a href="https://github.com/jasonachkar/lasa" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">Source code</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">Select theme</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">Dark</option><option value="light" class="astro-2z5xp7gb">Light</option><option value="auto" selected class="astro-2z5xp7gb">Auto</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><aside class="right-sidebar-container print:hidden astro-lrzkfocr"><div class="right-sidebar astro-lrzkfocr"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">On this page<svg aria-hidden="true" class="caret astro-66cqc7ze astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#summary-by-domain" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Summary by domain</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-auth" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: auth</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-boot" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: boot</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-cloud" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: cloud</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-container" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: container</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-credentials" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: credentials</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-desktop" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: desktop</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-filesystem" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: filesystem</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-integrity" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: integrity</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-kernel" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: kernel</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-logging" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: logging</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-mac" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: mac</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-network" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: network</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-packages" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: packages</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-persistence" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: persistence</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-services" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: services</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-ssh" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: ssh</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-storage" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: storage</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-sudo" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: sudo</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-tls" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: tls</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-workloads" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: workloads</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-wsl" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: wsl</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/0.7.0/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#summary-by-domain" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Summary by domain</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-auth" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: auth</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-boot" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: boot</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-cloud" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: cloud</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-container" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: container</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-credentials" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: credentials</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-desktop" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: desktop</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-filesystem" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: filesystem</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-integrity" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: integrity</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-kernel" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: kernel</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-logging" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: logging</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-mac" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: mac</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-network" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: network</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-packages" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: packages</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-persistence" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: persistence</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-services" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: services</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-ssh" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: ssh</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-storage" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: storage</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-sudo" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: sudo</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-tls" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: tls</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-workloads" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: workloads</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#domain-wsl" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Domain: wsl</span></a></li></ul></nav></starlight-toc><script type="module" src="/0.7.0/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-bebwqqxs">Security Control Catalog</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><div id="security-control-catalog" class="legacy-heading-anchor"></div>
+<p>LASA evaluates <strong>187 original, evidence-backed Linux security controls</strong> across <strong>21 security domains</strong>.
+This catalog is generated directly from <code dir="auto">lasa controls list --format json</code> so documented controls always match the scanner binary.</p>
+<p>Each control evaluates to an explicit outcome (<code dir="auto">PASS</code>, <code dir="auto">FAIL</code>, <code dir="auto">UNKNOWN</code>, <code dir="auto">NOT_APPLICABLE</code>, <code dir="auto">ERROR</code>, or <code dir="auto">NOT_ASSESSED</code>).
+Missing or inaccessible evidence never produces <code dir="auto">PASS</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="summary-by-domain">Summary by domain</h2><a class="sl-anchor-link" href="#summary-by-domain"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Summary by domain”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th style="text-align: right">Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">auth</code></td>
+<td style="text-align: right">16</td>
+</tr>
+<tr>
+<td><code dir="auto">boot</code></td>
+<td style="text-align: right">7</td>
+</tr>
+<tr>
+<td><code dir="auto">cloud</code></td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td><code dir="auto">container</code></td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td><code dir="auto">credentials</code></td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td><code dir="auto">desktop</code></td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td><code dir="auto">filesystem</code></td>
+<td style="text-align: right">6</td>
+</tr>
+<tr>
+<td><code dir="auto">integrity</code></td>
+<td style="text-align: right">10</td>
+</tr>
+<tr>
+<td><code dir="auto">kernel</code></td>
+<td style="text-align: right">25</td>
+</tr>
+<tr>
+<td><code dir="auto">logging</code></td>
+<td style="text-align: right">10</td>
+</tr>
+<tr>
+<td><code dir="auto">mac</code></td>
+<td style="text-align: right">6</td>
+</tr>
+<tr>
+<td><code dir="auto">network</code></td>
+<td style="text-align: right">18</td>
+</tr>
+<tr>
+<td><code dir="auto">packages</code></td>
+<td style="text-align: right">6</td>
+</tr>
+<tr>
+<td><code dir="auto">persistence</code></td>
+<td style="text-align: right">5</td>
+</tr>
+<tr>
+<td><code dir="auto">services</code></td>
+<td style="text-align: right">9</td>
+</tr>
+<tr>
+<td><code dir="auto">ssh</code></td>
+<td style="text-align: right">21</td>
+</tr>
+<tr>
+<td><code dir="auto">storage</code></td>
+<td style="text-align: right">8</td>
+</tr>
+<tr>
+<td><code dir="auto">sudo</code></td>
+<td style="text-align: right">12</td>
+</tr>
+<tr>
+<td><code dir="auto">tls</code></td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td><code dir="auto">workloads</code></td>
+<td style="text-align: right">8</td>
+</tr>
+<tr>
+<td><code dir="auto">wsl</code></td>
+<td style="text-align: right">7</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-auth">Domain: <code dir="auto">auth</code></h2><a class="sl-anchor-link" href="#domain-auth"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: auth”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-AUTH-001</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No non-root accounts share UID 0</td>
+<td><code dir="auto">auth.uid0_extra_accounts = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-002</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>No accounts have empty passwords in /etc/shadow</td>
+<td><code dir="auto">auth.shadow_empty_passwords = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-003</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No accounts have empty password fields in /etc/passwd</td>
+<td><code dir="auto">auth.passwd_empty_field_accounts = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-004</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No duplicate UIDs in /etc/passwd</td>
+<td><code dir="auto">auth.duplicate_uids = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-005</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No duplicate GIDs in /etc/group</td>
+<td><code dir="auto">auth.duplicate_gids = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-006</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>System accounts do not have interactive login shells</td>
+<td><code dir="auto">auth.system_accounts_interactive_shell = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-007</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Account database files (/etc/passwd, group, shadow, gshadow) have safe permissions</td>
+<td><code dir="auto">auth.account_db_unsafe_perms = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-008</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Interactive user home directories have safe ownership and permissions</td>
+<td><code dir="auto">auth.unsafe_home_dirs = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-009</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>PAM configuration does not permit null passwords (nullok)</td>
+<td><code dir="auto">auth.pam_nullok = false</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-010</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>PAM password quality enforcement configured (pwquality/cracklib)</td>
+<td><code dir="auto">auth.pam_pwquality = true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-011</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>PAM authentication lockout configured (pam_faillock)</td>
+<td><code dir="auto">auth.pam_faillock = true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-012</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Default user creation umask is 027 or stricter</td>
+<td><code dir="auto">auth.umask in [027, 0027, 077, 0077]</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-013</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Recursive PAM authentication stack prohibits nullok empty-password login</td>
+<td><code dir="auto">auth.pam_nullok_present = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-014</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>SSSD LDAP identity integration enforces TLS certificate verification</td>
+<td><code dir="auto">auth.sssd_ldap_tls_weak = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-015</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Kerberos host keytab permissions restricted to root (0600)</td>
+<td><code dir="auto">auth.krb5_keytab_unsafe_perms = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-AUTH-016</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Default skeleton directory /etc/skel is root-owned and non-writable by others</td>
+<td><code dir="auto">auth.skel_unsafe_perms = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-boot">Domain: <code dir="auto">boot</code></h2><a class="sl-anchor-link" href="#domain-boot"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: boot”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-BOOT-001</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>UEFI Secure Boot is enabled</td>
+<td><code dir="auto">boot.secure_boot = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-BOOT-002</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>GRUB bootloader configuration has strict root-only permissions</td>
+<td><code dir="auto">boot.grub_perms_ok = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-BOOT-003</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>GRUB bootloader authentication password configured</td>
+<td><code dir="auto">boot.grub_password_set = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-BOOT-004</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Kernel boot parameters do not disable CPU mitigations or MAC</td>
+<td><code dir="auto">boot.cmdline_mitigations_off=0 and boot.cmdline_mac_disabled=0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-BOOT-005</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>UEFI firmware is not left in Setup Mode</td>
+<td><code dir="auto">boot.uefi_setup_mode = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-BOOT-006</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Initramfs boot images are not world-readable</td>
+<td><code dir="auto">boot.initramfs_world_readable_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-BOOT-007</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>TPM 2.0 device available for hardware-backed measured boot and key sealing</td>
+<td><code dir="auto">boot.tpm_present = 1</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-cloud">Domain: <code dir="auto">cloud</code></h2><a class="sl-anchor-link" href="#domain-cloud"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: cloud”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-CLD-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Cloud-init configuration does not enable password SSH login or root SSH access</td>
+<td><code dir="auto">cloud.cloud_init_insecure_ssh = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-container">Domain: <code dir="auto">container</code></h2><a class="sl-anchor-link" href="#domain-container"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: container”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-CTR-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">container</code></td>
+<td>Container workload does not run with full host root capabilities (privileged)</td>
+<td><code dir="auto">No container processes with CAP_SYS_ADMIN / full capability sets</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-CTR-002</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">container</code></td>
+<td>Container processes enforce NoNewPrivs and seccomp filtering</td>
+<td><code dir="auto">Workload processes have NoNewPrivs=1 and seccomp enabled</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-CTR-003</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">container</code></td>
+<td>Container workload avoids running as UID 0</td>
+<td><code dir="auto">PID 1 runs as non-root UID (or mapped rootless user namespace)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-CTR-004</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">container</code></td>
+<td>Host container runtime sockets are not mounted into containers</td>
+<td><code dir="auto">No docker.sock or containerd.sock accessible inside container</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-credentials">Domain: <code dir="auto">credentials</code></h2><a class="sl-anchor-link" href="#domain-credentials"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: credentials”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-CRED-001</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>System TLS private key files are not world-readable or group/world-writable</td>
+<td><code dir="auto">cred.unsafe_tls_private_keys = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-CRED-002</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Cloud, Kubernetes, SSH, and client credential files restrict permissions to owner-only (0600)</td>
+<td><code dir="auto">cred.unsafe_secret_file_perms = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-CRED-003</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Core dump directories contain no world-readable crash dump files</td>
+<td><code dir="auto">cred.world_readable_coredumps = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-desktop">Domain: <code dir="auto">desktop</code></h2><a class="sl-anchor-link" href="#domain-desktop"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: desktop”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-DSK-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Display manager automatic login is disabled</td>
+<td><code dir="auto">desktop.autologin_enabled = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-DSK-002</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Unnecessary workstation peripheral daemons (CUPS/Avahi/Bluetooth) disabled on servers</td>
+<td><code dir="auto">desktop.peripheral_daemons_count = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-filesystem">Domain: <code dir="auto">filesystem</code></h2><a class="sl-anchor-link" href="#domain-filesystem"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: filesystem”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-FS-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>World-writable temporary directories have sticky bit set</td>
+<td><code dir="auto">fs.tmp_missing_sticky = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-FS-002</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No world-writable sensitive system or configuration files</td>
+<td><code dir="auto">fs.writable_sensitive_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-FS-003</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>No unexpected SUID binaries outside standard allowlisted utilities</td>
+<td><code dir="auto">fs.unexpected_suid_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-FS-004</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No writable executable paths on privileged or system search directories</td>
+<td><code dir="auto">0 writable search-path directories or SUID binaries</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-FS-005</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>No dangerous ambient/file capabilities on non-root-safe binaries</td>
+<td><code dir="auto">0 unexpected CAP_SYS_ADMIN / CAP_SETUID / CAP_DAC_OVERRIDE file capabilities</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-FS-006</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Runtime sockets are not world-writable unless intentionally public</td>
+<td><code dir="auto">0 world-writable privileged control sockets (docker.sock, containerd.sock)</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-integrity">Domain: <code dir="auto">integrity</code></h2><a class="sl-anchor-link" href="#domain-integrity"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: integrity”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-INT-001</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Critical privileged system binaries match native package database digests</td>
+<td><code dir="auto">fim.pkg_mismatch_count = 0 AND fim.pkg_missing_count = 0 AND fim.pkg_complete = true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-INT-002</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>File integrity monitoring tool (AIDE) configured</td>
+<td><code dir="auto">fim.aide_configured = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-INT-003</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Linux Integrity Measurement Architecture (IMA) active</td>
+<td><code dir="auto">fim.ima_enabled = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-INT-004</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>User-supplied integrity baseline completely matches host files</td>
+<td><code dir="auto">fim.baseline_mismatch_count = 0 AND fim.baseline_missing_count = 0 AND fim.baseline_complete = true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-ELF-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Audited running executables enforce non-executable stacks (NX / PT_GNU_STACK)</td>
+<td><code dir="auto">elf.executable_stack_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-ELF-002</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Audited running executables contain no unsafe RPATH/RUNPATH entries</td>
+<td><code dir="auto">elf.unsafe_rpath_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-ELF-003</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>No running processes execute from deleted on-disk executables</td>
+<td><code dir="auto">proc.deleted_executables_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-ELF-004</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Dynamic linker configuration contains no relative or world-writable search paths</td>
+<td><code dir="auto">pkg.ldso_unsafe_paths_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-ANOM-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No unexpected shared library preload entries in /etc/ld.so.preload</td>
+<td><code dir="auto">anomaly.ld_so_preload_entries = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-ANOM-002</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>No running processes execute directly from /tmp, /var/tmp, /dev/shm, or memfd</td>
+<td><code dir="auto">anomaly.volatile_path_processes = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-kernel">Domain: <code dir="auto">kernel</code></h2><a class="sl-anchor-link" href="#domain-kernel"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: kernel”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-KRN-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Full address space layout randomization (ASLR) enabled</td>
+<td><code dir="auto">kernel.randomize_va_space = 2</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-002</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Kernel pointer addresses restricted from unprivileged users</td>
+<td><code dir="auto">kernel.kptr_restrict &gt;= 1 (2 for hardened)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-003</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Kernel ring buffer (dmesg) restricted from unprivileged users</td>
+<td><code dir="auto">kernel.dmesg_restrict = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-004</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Yama ptrace scope restricts process memory inspection</td>
+<td><code dir="auto">kernel.yama.ptrace_scope &gt;= 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-005</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Unprivileged eBPF syscall disabled</td>
+<td><code dir="auto">kernel.unprivileged_bpf_disabled &gt;= 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-006</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>eBPF JIT compiler hardening enabled</td>
+<td><code dir="auto">net.core.bpf_jit_harden = 2</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-007</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Symlink following restricted in world-writable sticky directories</td>
+<td><code dir="auto">fs.protected_symlinks = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-008</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Hardlink creation restricted to owned readable/writable files</td>
+<td><code dir="auto">fs.protected_hardlinks = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-009</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Protected FIFO creation enabled in sticky directories</td>
+<td><code dir="auto">fs.protected_fifos &gt;= 1 (2 for hardened)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-010</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Protected regular file creation enabled in sticky directories</td>
+<td><code dir="auto">fs.protected_regular &gt;= 1 (2 for hardened)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-011</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Core dumps disabled for SUID/privileged processes</td>
+<td><code dir="auto">fs.suid_dumpable = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-012</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Minimum virtual address for mmap enforces null-dereference protection</td>
+<td><code dir="auto">vm.mmap_min_addr &gt;= 65536</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-013</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Kernel performance events restricted from unprivileged users</td>
+<td><code dir="auto">kernel.perf_event_paranoid &gt;= 2</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-014</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>kexec kernel replacement disabled</td>
+<td><code dir="auto">kernel.kexec_load_disabled = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-015</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Magic SysRq key disabled or strictly restricted</td>
+<td><code dir="auto">kernel.sysrq = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-016</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Kernel lockdown LSM enabled (integrity or confidentiality)</td>
+<td><code dir="auto">kernel.security.lockdown in [integrity] or [confidentiality]</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-017</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Kernel module signature enforcement enabled</td>
+<td><code dir="auto">kernel.module.sig_enforce = Y or 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-018</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Unprivileged user namespaces restricted on hardened hosts</td>
+<td><code dir="auto">kernel.unprivileged_userns_clone = 0 or user.max_user_namespaces = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-019</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>CPU hardware vulnerability mitigations active</td>
+<td><code dir="auto">kernel.cpu_vulns_unmitigated = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-020</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Persistent sysctl configuration matches running kernel values</td>
+<td><code dir="auto">kernel.sysctl_persistent_conflicts = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-021</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>No unsigned or out-of-tree kernel modules loaded</td>
+<td><code dir="auto">kernel.unsigned_modules_count = 0 AND kernel.out_of_tree_modules_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-022</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Kernel build enforces strict kernel and module RWX memory protections</td>
+<td><code dir="auto">CONFIG_STRICT_KERNEL_RWX=y AND CONFIG_STRICT_MODULE_RWX=y</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-023</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Kernel build enables KASLR and strong stack protector</td>
+<td><code dir="auto">CONFIG_RANDOMIZE_BASE=y AND CONFIG_STACKPROTECTOR_STRONG=y</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-024</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Kernel build enables hardened usercopy bounds checking</td>
+<td><code dir="auto">CONFIG_HARDENED_USERCOPY=y</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-KRN-025</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>IOMMU DMA isolation active on physical host</td>
+<td><code dir="auto">kernel.iommu_enabled = 1</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-logging">Domain: <code dir="auto">logging</code></h2><a class="sl-anchor-link" href="#domain-logging"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: logging”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-LOG-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Linux Audit daemon (auditd) is installed and running</td>
+<td><code dir="auto">audit.running = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-LOG-002</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Audit rules monitor identity, sudo scope, and kernel modules</td>
+<td><code dir="auto">audit.covers_identity=1, audit.covers_sudo=1, audit.covers_modules=1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-LOG-003</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Audit configuration is locked immutable (-e 2)</td>
+<td><code dir="auto">audit.immutable = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-LOG-004</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>System logging daemon (journald or syslog) is active</td>
+<td><code dir="auto">log.any_logging_active = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-LOG-005</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>systemd-journald stores logs persistently to disk</td>
+<td><code dir="auto">log.journald_persistent = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-LOG-006</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>/var/log directory is not world-writable</td>
+<td><code dir="auto">log.var_log_world_writable = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-LOG-007</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Time synchronization daemon is active (chrony, timesyncd, or ntpd)</td>
+<td><code dir="auto">time.sync_running = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-LOG-008</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Linux kernel audit subsystem enabled at runtime (NETLINK_AUDIT AUDIT_GET)</td>
+<td><code dir="auto">audit.kernel_enabled &gt;= 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-LOG-009</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Linux kernel audit subsystem has zero lost audit events</td>
+<td><code dir="auto">audit.kernel_lost = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-LOG-010</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Remote syslog forwarding uses TLS encryption</td>
+<td><code dir="auto">log.remote_forwarding_tls = 1</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-mac">Domain: <code dir="auto">mac</code></h2><a class="sl-anchor-link" href="#domain-mac"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: mac”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-MAC-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Mandatory Access Control (AppArmor or SELinux) is active and enforcing</td>
+<td><code dir="auto">mac.enforcing = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-MAC-002</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>No AppArmor profiles left in complain-only mode</td>
+<td><code dir="auto">mac.apparmor_profiles_complain = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-MAC-003</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>SELinux persistent config matches enforcing policy</td>
+<td><code dir="auto">mac.selinux_config = enforcing</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-MAC-004</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Network-listening services are confined by MAC policies</td>
+<td><code dir="auto">mac.unconfined_listeners = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-MAC-005</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Landlock LSM enabled in running kernel LSM stack</td>
+<td><code dir="auto">mac.landlock_enabled = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-MAC-006</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Kernel Lockdown LSM active (integrity or confidentiality mode)</td>
+<td><code dir="auto">mac.lockdown_mode = integrity or confidentiality</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-network">Domain: <code dir="auto">network</code></h2><a class="sl-anchor-link" href="#domain-network"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: network”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-NET-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Host firewall is actively filtering in the running kernel</td>
+<td><code dir="auto">firewall.active = true (live kernel nftables or legacy iptables ruleset)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-002</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Host firewall enforces effective default-deny inbound policy (IPv4 and IPv6)</td>
+<td><code dir="auto">firewall.default_input_deny = true (both IPv4 and IPv6 without unconditional broad accept overrides)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-003</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>IPv4 packet forwarding disabled (non-router host)</td>
+<td><code dir="auto">net.ipv4.ip_forward = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-004</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>IPv6 packet forwarding disabled (non-router host)</td>
+<td><code dir="auto">net.ipv6.conf.all.forwarding = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-005</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>IPv4 source-routed packets rejected (all interfaces)</td>
+<td><code dir="auto">net.ipv4.conf.all.accept_source_route = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-006</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>IPv4 source-routed packets rejected (default interfaces)</td>
+<td><code dir="auto">net.ipv4.conf.default.accept_source_route = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-007</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>IPv6 source-routed packets rejected</td>
+<td><code dir="auto">net.ipv6.conf.all.accept_source_route = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-008</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>IPv4 ICMP redirects not accepted (all interfaces)</td>
+<td><code dir="auto">net.ipv4.conf.all.accept_redirects = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-009</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>IPv4 ICMP redirects not accepted (default interfaces)</td>
+<td><code dir="auto">net.ipv4.conf.default.accept_redirects = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-010</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>IPv6 ICMP redirects not accepted</td>
+<td><code dir="auto">net.ipv6.conf.all.accept_redirects = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-011</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>IPv4 secure ICMP redirects disabled</td>
+<td><code dir="auto">net.ipv4.conf.all.secure_redirects = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-012</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>ICMP redirect transmission disabled (non-router host)</td>
+<td><code dir="auto">net.ipv4.conf.all.send_redirects = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-013</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Reverse path filtering enabled for IPv4 anti-spoofing</td>
+<td><code dir="auto">net.ipv4.conf.all.rp_filter in [1, 2]</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-014</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>TCP SYN cookies enabled</td>
+<td><code dir="auto">net.ipv4.tcp_syncookies = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-015</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Broadcast ICMP echo requests ignored</td>
+<td><code dir="auto">net.ipv4.icmp_echo_ignore_broadcasts = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-016</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Bogus ICMP error responses ignored and martian packets logged</td>
+<td><code dir="auto">net.ipv4.icmp_ignore_bogus_error_responses = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-017</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Live kernel firewall state matches persistent configuration (no policy drift)</td>
+<td><code dir="auto">firewall.drift_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-NET-018</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>No non-loopback network listeners are broadly allowed by local firewall rules</td>
+<td><code dir="auto">firewall.listeners_allowed_count = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-packages">Domain: <code dir="auto">packages</code></h2><a class="sl-anchor-link" href="#domain-packages"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: packages”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-PKG-001</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No unsigned or signature-bypassed package repositories configured</td>
+<td><code dir="auto">pkg.repo_unsigned_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-PKG-002</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Package manager global signature verification enabled</td>
+<td><code dir="auto">pkg.repo_gpgcheck_global = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-PKG-003</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Package repositories use encrypted HTTPS transport</td>
+<td><code dir="auto">pkg.repo_insecure_http_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-PKG-004</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No known critical or high installed-package vulnerabilities (offline advisory DB)</td>
+<td><code dir="auto">Fresh offline advisory DB covering this distribution with 0 critical/high CVEs</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-PKG-005</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Automatic security updates configured</td>
+<td><code dir="auto">pkg.auto_updates_enabled = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-PKG-006</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Local package repository metadata is reasonably fresh (&lt;= 14 days)</td>
+<td><code dir="auto">pkg.cache_age_hours &lt;= 336</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-persistence">Domain: <code dir="auto">persistence</code></h2><a class="sl-anchor-link" href="#domain-persistence"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: persistence”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-PER-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Cron configuration directories and /etc/crontab have strict permissions</td>
+<td><code dir="auto">cron.unsafe_perms_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-PER-002</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Cron access restricted via /etc/cron.allow</td>
+<td><code dir="auto">cron.allow_present = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-PER-003</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Legacy /etc/cron.deny removed in favor of allowlisting</td>
+<td><code dir="auto">cron.deny_absent = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-PER-004</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No unexpected shared libraries configured in /etc/ld.so.preload</td>
+<td><code dir="auto">persist.ld_so_preload_present = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-PER-005</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Startup, udev, and linker hooks have safe ownership and permissions</td>
+<td><code dir="auto">persist.writable_hooks_count = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-services">Domain: <code dir="auto">services</code></h2><a class="sl-anchor-link" href="#domain-services"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: services”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-SVC-001</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No systemd services execute group- or world-writable binaries</td>
+<td><code dir="auto">svc.writable_exec_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SVC-002</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No systemd unit files are group- or world-writable</td>
+<td><code dir="auto">svc.writable_unit_files = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SVC-003</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Systemd EnvironmentFile files are not world-readable or writable</td>
+<td><code dir="auto">svc.permissive_env_files = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SVC-004</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Enabled root systemd services apply sandboxing directives</td>
+<td><code dir="auto">svc.root_unhardened_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SVC-005</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Enabled systemd services enforce NoNewPrivileges=yes</td>
+<td><code dir="auto">svc.missing_no_new_privs_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SVC-006</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Enabled systemd services enforce filesystem isolation via ProtectSystem</td>
+<td><code dir="auto">svc.missing_protect_system_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SVC-007</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Enabled systemd services enforce PrivateTmp and PrivateDevices</td>
+<td><code dir="auto">svc.missing_private_tmp_count = 0 AND svc.missing_private_devices_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SVC-008</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Enabled systemd services apply SystemCallFilter and RestrictSUIDSGID</td>
+<td><code dir="auto">svc.missing_syscall_filter_count = 0 AND svc.missing_restrict_suid_sgid_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SVC-009</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Init scripts and extended persistence hooks are not group- or world-writable</td>
+<td><code dir="auto">svc.writable_init_scripts = 0 AND persist.writable_extended_hooks = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-ssh">Domain: <code dir="auto">ssh</code></h2><a class="sl-anchor-link" href="#domain-ssh"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: ssh”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-SSH-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>SSH direct root login disabled</td>
+<td><code dir="auto">ssh.permit_root_login = no</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-002</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>SSH password authentication disabled</td>
+<td><code dir="auto">ssh.password_authentication = no</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-003</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>SSH empty password authentication disabled</td>
+<td><code dir="auto">ssh.permit_empty_passwords = no</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-004</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>SSH public key authentication enabled</td>
+<td><code dir="auto">ssh.pubkey_authentication = yes</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-005</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>SSH MaxAuthTries limited to 4 or fewer</td>
+<td><code dir="auto">ssh.max_auth_tries &lt;= 4</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-006</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>SSH LoginGraceTime limited to 60 seconds or less</td>
+<td><code dir="auto">ssh.login_grace_time in 1..60</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-007</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>SSH idle session timeout configured</td>
+<td><code dir="auto">ssh.client_alive_interval in 1..900</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-008</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>SSH X11 forwarding disabled</td>
+<td><code dir="auto">ssh.x11_forwarding = no</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-009</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>SSH agent forwarding disabled</td>
+<td><code dir="auto">ssh.allow_agent_forwarding = no</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-010</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>SSH TCP port forwarding disabled</td>
+<td><code dir="auto">ssh.allow_tcp_forwarding = no</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-011</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>SSH user environment overrides disabled</td>
+<td><code dir="auto">ssh.permit_user_environment = no</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-012</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>SSH host-based authentication disabled</td>
+<td><code dir="auto">ssh.hostbased_authentication = no</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-013</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>SSH strict file permission checks enabled (StrictModes)</td>
+<td><code dir="auto">ssh.strict_modes = yes</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-014</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>SSH access restricted to explicit users or groups</td>
+<td><code dir="auto">ssh.access_restricted = true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-015</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>No deprecated or weak SSH cryptographic algorithms configured</td>
+<td><code dir="auto">ssh.weak_crypto_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-016</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>SSH configuration and private host keys have strict permissions</td>
+<td><code dir="auto">ssh.unsafe_file_perms = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-017</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>OpenSSH server disables SSH agent forwarding</td>
+<td><code dir="auto">ssh.allow_agent_forwarding = no</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-018</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>OpenSSH server disables PermitTunnel and GatewayPorts</td>
+<td><code dir="auto">ssh.permit_tunnel = no AND ssh.gateway_ports = no</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-019</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>OpenSSH server enforces StrictModes yes</td>
+<td><code dir="auto">ssh.strict_modes = yes</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-020</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>OpenSSH AuthorizedKeysCommand binary is root-owned and non-writable</td>
+<td><code dir="auto">ssh.authorized_keys_command_unsafe = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SSH-021</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>System-wide SSH client config enforces host key verification</td>
+<td><code dir="auto">ssh.client_weak_trust_count = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-storage">Domain: <code dir="auto">storage</code></h2><a class="sl-anchor-link" href="#domain-storage"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: storage”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-MNT-001</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>/tmp is mounted on a separate filesystem with nodev and nosuid</td>
+<td><code dir="auto">mount.tmp.separate=1, nodev=1, nosuid=1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-MNT-002</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>/tmp is mounted with noexec</td>
+<td><code dir="auto">mount.tmp.noexec = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-MNT-003</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>/dev/shm is mounted with nodev, nosuid, and noexec</td>
+<td><code dir="auto">mount.dev_shm.nodev=1, nosuid=1, noexec=1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-MNT-004</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>/var/tmp is mounted separately with nodev, nosuid, noexec</td>
+<td><code dir="auto">mount.var_tmp.separate=1, nodev=1, nosuid=1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-MNT-005</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>/home is mounted with nodev</td>
+<td><code dir="auto">mount.home.nodev = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-MNT-006</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">workstation</code>, <code dir="auto">hardened</code></td>
+<td>Disk encryption (LUKS / dm-crypt) evidence detected on workstations</td>
+<td><code dir="auto">storage.disk_encryption_detected = 1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-MNT-007</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>No unexpected unencrypted network filesystems mounted</td>
+<td><code dir="auto">mount.network_fs_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-MNT-008</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>Active swap space is encrypted (or swap is disabled)</td>
+<td><code dir="auto">storage.swap_unencrypted_count = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-sudo">Domain: <code dir="auto">sudo</code></h2><a class="sl-anchor-link" href="#domain-sudo"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: sudo”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-SUDO-001</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Sudoers files have safe ownership and permissions</td>
+<td><code dir="auto">sudo.unsafe_file_perms = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SUDO-002</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>No unrestricted NOPASSWD: ALL rules in sudoers</td>
+<td><code dir="auto">sudo.nopasswd_all = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SUDO-003</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Sudo global authentication is not disabled (!authenticate)</td>
+<td><code dir="auto">sudo.no_authenticate = false</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SUDO-004</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Sudo executes commands in a pseudo-terminal (use_pty)</td>
+<td><code dir="auto">sudo.use_pty = true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SUDO-005</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Sudo configures a dedicated audit log file</td>
+<td><code dir="auto">sudo.logfile = true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SUDO-006</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Sudo resets caller environment (env_reset)</td>
+<td><code dir="auto">sudo.env_reset = true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SUDO-007</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Sudo does not preserve dangerous environment variables</td>
+<td><code dir="auto">sudo.unsafe_env_keep = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SUDO-008</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">wsl</code></td>
+<td>Sudo enforces a trusted secure_path</td>
+<td><code dir="auto">sudo.secure_path = true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SUDO-009</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>OpenDoas configuration has no unrestricted passwordless root rules</td>
+<td><code dir="auto">priv.doas_nopass_unrestricted = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SUDO-010</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Polkit rules are root-owned, non-writable, and free of unconditional Result.YES bypasses</td>
+<td><code dir="auto">priv.polkit_writable_rules = 0 AND priv.polkit_unconditional_allow = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SUDO-011</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>Custom D-Bus system bus policies avoid wildcard default allow directives</td>
+<td><code dir="auto">priv.dbus_broad_default_policies = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-SUDO-012</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>No non-root users hold root-equivalent host group memberships (docker/lxd/incus/libvirt/disk/shadow)</td>
+<td><code dir="auto">priv.root_equiv_group_members = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-tls">Domain: <code dir="auto">tls</code></h2><a class="sl-anchor-link" href="#domain-tls"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: tls”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-TLS-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>No expired public TLS certificates installed in audited service directories</td>
+<td><code dir="auto">tls.expired_certs_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-TLS-002</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Audited TLS certificates use strong signatures and &gt;= 2048-bit RSA keys</td>
+<td><code dir="auto">tls.weak_sig_certs_count = 0 AND tls.weak_key_certs_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-TLS-003</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">server</code>, <code dir="auto">hardened</code></td>
+<td>No sensitive plaintext protocols (FTP/Telnet/Redis/Memcached/Elasticsearch/MongoDB) bound beyond loopback</td>
+<td><code dir="auto">tls.plaintext_sensitive_listeners = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-workloads">Domain: <code dir="auto">workloads</code></h2><a class="sl-anchor-link" href="#domain-workloads"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: workloads”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-WKL-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Installed web servers and reverse proxies (Nginx/Apache/Caddy/HAProxy/Traefik) avoid insecure TLS and unauthenticated dashboards</td>
+<td><code dir="auto">workload.web_proxy_issues_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WKL-002</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Installed databases (PostgreSQL/MySQL/MariaDB/MongoDB) enforce authentication and TLS</td>
+<td><code dir="auto">workload.database_issues_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WKL-003</code></td>
+<td><code dir="auto">critical</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Installed caches (Redis/Memcached) enforce protected mode, authentication, and loopback binding</td>
+<td><code dir="auto">workload.cache_issues_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WKL-004</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Installed search engines and message brokers (Elasticsearch/OpenSearch/RabbitMQ/Kafka/Mosquitto) enforce authentication</td>
+<td><code dir="auto">workload.search_broker_issues_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WKL-005</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>File sharing services (Samba/NFS/FTP) prohibit anonymous/guest access, SMBv1, and NFS no_root_squash</td>
+<td><code dir="auto">workload.fileshare_issues_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WKL-006</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>DNS and Mail servers (BIND/Postfix/Dovecot) prohibit open recursion, open relay, and disabled TLS</td>
+<td><code dir="auto">workload.dns_mail_issues_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WKL-007</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Observability and CI/CD workloads (Grafana/Jenkins/GitLab Runner) enforce authentication and non-privileged execution</td>
+<td><code dir="auto">workload.obs_cicd_issues_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WKL-008</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">general</code>, <code dir="auto">workstation</code>, <code dir="auto">server</code>, <code dir="auto">hardened</code>, <code dir="auto">container</code>, <code dir="auto">wsl</code></td>
+<td>Virtualization services (libvirt/QEMU) prohibit unauthenticated TCP and public VNC bindings</td>
+<td><code dir="auto">workload.virtualization_issues_count = 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-wsl">Domain: <code dir="auto">wsl</code></h2><a class="sl-anchor-link" href="#domain-wsl"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Domain: wsl”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Mandatory baselines</th>
+<th>Title</th>
+<th>Expected secure state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">LASA-WSL-001</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">wsl</code></td>
+<td>WSL Windows binary interop disabled in configuration and runtime</td>
+<td><code dir="auto">wsl.interop_enabled = false AND runtime binfmt_misc WSLInterop inactive</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WSL-002</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">wsl</code></td>
+<td>WSL does not append Windows PATH into Linux PATH</td>
+<td><code dir="auto">wsl.append_windows_path = false AND wsl.windows_path_entries = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WSL-003</code></td>
+<td><code dir="auto">high</code></td>
+<td><code dir="auto">wsl</code></td>
+<td>WSL Windows DrvFs mounts enforce Linux permission metadata (or no Windows drives mounted)</td>
+<td><code dir="auto">Mount table observed AND wsl.windows_mounts_without_metadata = 0 AND (wsl.automount_enabled = false OR wsl.automount_metadata = true)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WSL-004</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">wsl</code></td>
+<td>WSL uses WSL2 architecture (isolated Linux kernel VM) rather than legacy WSL1</td>
+<td><code dir="auto">platform.wsl_version = 2</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WSL-005</code></td>
+<td><code dir="auto">low</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>WSL systemd support enabled and active for native service and logging controls</td>
+<td><code dir="auto">wsl.systemd_enabled = true AND wsl.systemd_runtime_active = true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WSL-006</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">wsl</code></td>
+<td>Saved /etc/wsl.conf matches active WSL runtime state (no pending-restart drift)</td>
+<td><code dir="auto">wsl.config_runtime_drift_count = 0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LASA-WSL-007</code></td>
+<td><code dir="auto">medium</code></td>
+<td><code dir="auto">hardened</code></td>
+<td>WSL2 Linux guest has an active runtime inbound firewall (Windows host firewall not assumed)</td>
+<td><code dir="auto">firewall.active = true AND firewall.default_input_deny = true</code></td>
+</tr>
+</tbody>
+</table>
+</div><script type="module">var e=new ResizeObserver(e=>{for(let{target:t}of e)t.scrollWidth>t.clientWidth?t.setAttribute(`tabindex`,`0`):t.removeAttribute(`tabindex`)});for(let t of document.querySelectorAll(`.sl-markdown-content table`))e.observe(t);</script><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/0.7.0/baselines/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">Previous<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Baselines &amp; custom policies</span></span></a><a href="/0.7.0/vulnerability-scanning/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">Next<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Offline vulnerability scanning</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
