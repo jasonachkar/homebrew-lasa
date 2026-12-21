@@ -1,18 +1,27 @@
 class Lasa < Formula
-  desc "Scoped read-only Linux attack surface analyzer"
+  desc "Scoped read-only local attack surface analyzer"
   homepage "https://github.com/jasonachkar/lasa"
-  version "0.8.0"
+  version "0.9.0"
   license "MIT"
-  depends_on :linux
 
   on_linux do
     on_intel do
-      url "https://github.com/jasonachkar/lasa/releases/download/v0.8.0/lasa-0.8.0-linux-amd64.tar.gz"
-      sha256 "e002029474a87ac208c4016856037892bc5e1e8b1ab2f7b6dd089f8a4aa4fb8a"
+      url "https://github.com/jasonachkar/lasa/releases/download/v0.9.0/lasa-0.9.0-linux-amd64.tar.gz"
+      sha256 "853bd2b6f0d6f2844f68ceebc9a2098b69216b01cf1d28467fd34fe600ead65e"
     end
     on_arm do
-      url "https://github.com/jasonachkar/lasa/releases/download/v0.8.0/lasa-0.8.0-linux-arm64.tar.gz"
-      sha256 "326245a3ac5f536f2472d928b431c7a3873c59654e59a4f920f159e31e28fc61"
+      url "https://github.com/jasonachkar/lasa/releases/download/v0.9.0/lasa-0.9.0-linux-arm64.tar.gz"
+      sha256 "174f0acf662a506b56a0156b1f5f56cded6d7fbad6a6b8e88fbbb4bbc7e4f738"
+    end
+  end
+
+  on_macos do
+    on_arm do
+      url "https://github.com/jasonachkar/lasa/releases/download/v0.9.0/lasa-0.9.0-darwin-arm64.tar.gz"
+      sha256 "a0cf6a995ef38787c73ed5a17956a982311bcb7cc82978b93261f3bd805049df"
+    end
+    on_intel do
+      odie "LASA does not ship an Intel macOS build (out of Apple's own support window); see docs/maintainer/macos-completion-ledger.md."
     end
   end
 
