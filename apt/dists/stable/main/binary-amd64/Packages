@@ -71,6 +71,24 @@ Description: Scoped read-only Linux attack surface analyzer
  No service is enabled and no scan runs during installation.
 
 Package: lasa
+Version: 0.12.0
+Architecture: amd64
+Maintainer: Jason Achkar Diab <83395276+jasonachkar@users.noreply.github.com>
+Installed-Size: 25308
+Filename: pool/main/l/lasa/lasa_0.12.0_amd64.deb
+Size: 7015540
+MD5sum: 6f5fd5b5f2fd18806cbb950ce626cc8a
+SHA1: 544b4268f3d3e764ab69812f0b7a42543163ff9d
+SHA256: bb0e697f9b2647d6cdf9ed4f3fd082d25f7c5e2ce0de2e2c9a1bc6013984b542
+Section: utils
+Priority: optional
+Homepage: https://github.com/jasonachkar/lasa
+Description: Scoped read-only Linux attack surface analyzer
+ Collects local Linux metadata and reports evidence-backed conditional risks.
+ Requires Linux openat2 support (normally kernel 5.6+) and visible procfs.
+ No service is enabled and no scan runs during installation.
+
+Package: lasa
 Version: 0.2.2
 Architecture: amd64
 Maintainer: Jason Achkar Diab <83395276+jasonachkar@users.noreply.github.com>
