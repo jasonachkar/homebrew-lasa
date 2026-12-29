@@ -1,11 +1,51 @@
 [
   {
-    "version": "0.12.0",
-    "title": "0.12.0",
+    "version": "0.13.0",
+    "title": "0.13.0",
     "aliases": [
       "latest",
       "current"
     ],
+    "routes": [
+      "/",
+      "/404.html",
+      "/attack-path-visualization/",
+      "/baselines/",
+      "/cli-reference/",
+      "/comparing-snapshots/",
+      "/compatibility/",
+      "/container-scan/",
+      "/control-catalog/",
+      "/custom-rules/",
+      "/custom-scan-configuration/",
+      "/data-and-privacy/",
+      "/deep-scan/",
+      "/device-integrations/",
+      "/evidence-and-explanations/",
+      "/exporting-reports/",
+      "/fleet-operations/",
+      "/installation/",
+      "/interactive-explorer/",
+      "/macos-security/",
+      "/network-security/",
+      "/operations/",
+      "/product-guide/",
+      "/results/",
+      "/risk-scoring/",
+      "/runtime-sensor/",
+      "/secureobs/",
+      "/security-assessment/",
+      "/standard-scan/",
+      "/troubleshooting/",
+      "/vulnerability-scanning/",
+      "/windows-security/",
+      "/wsl-security/"
+    ]
+  },
+  {
+    "version": "0.12.0",
+    "title": "0.12.0",
+    "aliases": [],
     "routes": [
       "/",
       "/404.html",
