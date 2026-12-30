@@ -1,0 +1,2638 @@
+{
+  "$defs": {
+    "ACLEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "type": "boolean"
+        },
+        "id": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "perms": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tag": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tag",
+        "perms"
+      ],
+      "type": "object"
+    },
+    "AssuranceMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "assessed_controls": {
+          "type": "integer"
+        },
+        "assurance_breakdown": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "collectors_complete": {
+          "type": "integer"
+        },
+        "collectors_total": {
+          "type": "integer"
+        },
+        "completeness_percent": {
+          "type": "number"
+        },
+        "offline_mode": {
+          "type": "boolean"
+        },
+        "privilege_scope": {
+          "type": "string"
+        },
+        "reason_code_breakdown": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "total_controls": {
+          "type": "integer"
+        },
+        "unassessed_namespaces": {
+          "type": "integer"
+        },
+        "vulndb_fresh": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "total_controls",
+        "assessed_controls",
+        "completeness_percent",
+        "collectors_total",
+        "collectors_complete",
+        "offline_mode",
+        "vulndb_fresh"
+      ],
+      "type": "object"
+    },
+    "AttackPath": {
+      "additionalProperties": false,
+      "properties": {
+        "conditional_step": {
+          "type": "string"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "entities": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "entry_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "factors": {
+          "items": {
+            "$ref": "#/$defs/Factor"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "potential_impact": {
+          "type": "string"
+        },
+        "uncertainties": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "entities",
+        "edges",
+        "evidence",
+        "entry_conditions",
+        "conditional_step",
+        "potential_impact",
+        "uncertainties",
+        "factors"
+      ],
+      "type": "object"
+    },
+    "BaselineAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "assurance_metrics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssuranceMetrics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "auto_detected": {
+          "type": "boolean"
+        },
+        "baseline": {
+          "type": "string"
+        },
+        "domain_summary": {
+          "items": {
+            "$ref": "#/$defs/DomainSummary"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "errors": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "integer"
+        },
+        "mandatory_controls": {
+          "type": "integer"
+        },
+        "mandatory_errors": {
+          "type": "integer"
+        },
+        "mandatory_failed": {
+          "type": "integer"
+        },
+        "mandatory_unknown": {
+          "type": "integer"
+        },
+        "not_applicable": {
+          "type": "integer"
+        },
+        "not_assessed": {
+          "type": "integer"
+        },
+        "passed": {
+          "type": "integer"
+        },
+        "policy_fingerprint": {
+          "type": "string"
+        },
+        "policy_fingerprint_version": {
+          "type": "string"
+        },
+        "total_controls": {
+          "type": "integer"
+        },
+        "unknown": {
+          "type": "integer"
+        },
+        "verdict": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INCONCLUSIVE"
+          ],
+          "type": "string"
+        },
+        "verdict_reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "baseline",
+        "auto_detected",
+        "verdict",
+        "verdict_reason",
+        "total_controls",
+        "mandatory_controls",
+        "passed",
+        "failed",
+        "unknown",
+        "not_applicable",
+        "errors",
+        "not_assessed",
+        "mandatory_failed",
+        "mandatory_unknown",
+        "mandatory_errors"
+      ],
+      "type": "object"
+    },
+    "CollectorReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "completed": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "completed",
+        "complete"
+      ],
+      "type": "object"
+    },
+    "Container": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "type": "string"
+        },
+        "hint": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "process": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "process",
+        "hint",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "ControlResult": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "type": "string"
+        },
+        "affected": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "assurance": {
+          "type": "integer"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "expected": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "impact": {
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "reason_code": {
+          "type": "string"
+        },
+        "reassessment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reassessment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "references": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "remediation": {
+          "type": "string"
+        },
+        "required_assurance": {
+          "type": "integer"
+        },
+        "resource_coverage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResourceCoverage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resource_outcomes": {
+          "items": {
+            "$ref": "#/$defs/ResourceOutcome"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "severity": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "ERROR",
+            "NOT_ASSESSED"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "verification": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "domain",
+        "status",
+        "severity",
+        "confidence",
+        "mandatory",
+        "expected",
+        "explanation",
+        "impact",
+        "remediation",
+        "verification"
+      ],
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "attempted": {
+          "type": "integer"
+        },
+        "collector": {
+          "type": "string"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "completed": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "inconclusive": {
+          "type": "integer"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "skipped": {
+          "type": "integer"
+        },
+        "started": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "successful": {
+          "type": "integer"
+        },
+        "unsupported": {
+          "type": "integer"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "collector",
+        "version",
+        "started",
+        "completed",
+        "attempted",
+        "successful",
+        "skipped",
+        "unsupported",
+        "inconclusive",
+        "complete",
+        "scope"
+      ],
+      "type": "object"
+    },
+    "Credentials": {
+      "additionalProperties": false,
+      "properties": {
+        "gid": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "gid_map": {
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "uid": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "uid_map": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "uid",
+        "gid",
+        "groups",
+        "uid_map",
+        "gid_map"
+      ],
+      "type": "object"
+    },
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "cause": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "component": {
+          "type": "string"
+        },
+        "errno": {
+          "type": "integer"
+        },
+        "impact": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "recoverable": {
+          "type": "boolean"
+        },
+        "remediation": {
+          "type": "string"
+        },
+        "requirement": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "component",
+        "operation",
+        "target",
+        "cause",
+        "impact",
+        "remediation",
+        "recoverable"
+      ],
+      "type": "object"
+    },
+    "DomainSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "errors": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "integer"
+        },
+        "not_applicable": {
+          "type": "integer"
+        },
+        "not_assessed": {
+          "type": "integer"
+        },
+        "passed": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "unknown": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "domain",
+        "total",
+        "passed",
+        "failed",
+        "unknown",
+        "not_applicable",
+        "errors",
+        "not_assessed"
+      ],
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "derivation": {
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "type",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Envelope": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "host_id": {
+          "type": "string"
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/SignedManifest"
+        },
+        "payload_digest": {
+          "type": "string"
+        },
+        "payload_type": {
+          "type": "string"
+        },
+        "previous_digest": {
+          "type": "string"
+        },
+        "schema": {
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "signature": {
+          "type": "string"
+        },
+        "signed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "signing_context": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "payload_type",
+        "algorithm",
+        "key_id",
+        "payload_digest",
+        "signed_at",
+        "signature",
+        "payload"
+      ],
+      "type": "object"
+    },
+    "Evaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "rule_id": {
+          "type": "string"
+        },
+        "rule_version": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "observed",
+            "not_observed",
+            "unknown",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "subject",
+        "state",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "EvidenceManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "boot_id": {
+          "type": "string"
+        },
+        "collection_origin": {
+          "type": "string"
+        },
+        "evidence_digest": {
+          "type": "string"
+        },
+        "evidence_digest_schema": {
+          "type": "string"
+        },
+        "evidence_envelope": {
+          "$ref": "#/$defs/Envelope"
+        },
+        "host_id": {
+          "type": "string"
+        },
+        "policy_fingerprint": {
+          "type": "string"
+        },
+        "policy_fingerprint_version": {
+          "type": "string"
+        },
+        "scan_id": {
+          "type": "string"
+        },
+        "schema": {
+          "type": "string"
+        },
+        "signed_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "evidence_digest",
+        "evidence_digest_schema",
+        "scan_id",
+        "host_id",
+        "collection_origin",
+        "signed_at"
+      ],
+      "type": "object"
+    },
+    "Factor": {
+      "additionalProperties": false,
+      "properties": {
+        "contribution": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "contribution",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "File": {
+      "additionalProperties": false,
+      "properties": {
+        "acl": {
+          "enum": [
+            "observed",
+            "not_observed",
+            "unknown",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "acl_entries": {
+          "items": {
+            "$ref": "#/$defs/ACLEntry"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "append_only": {
+          "type": "boolean"
+        },
+        "capabilities": {
+          "type": "string"
+        },
+        "device": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fs_type": {
+          "type": "integer"
+        },
+        "gid": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "immutable": {
+          "type": "boolean"
+        },
+        "inode": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "mode": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mount_id": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mount_namespace": {
+          "type": "string"
+        },
+        "owner_principal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Principal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "read_only": {
+          "enum": [
+            "observed",
+            "not_observed",
+            "unknown",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "uid": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "path",
+        "inode",
+        "device",
+        "mode",
+        "uid",
+        "gid",
+        "acl",
+        "read_only",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "attack_path": {
+          "$ref": "#/$defs/AttackPath"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "coverage": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "exposure": {
+          "enum": [
+            "confirmed",
+            "potential",
+            "local",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "factors": {
+          "items": {
+            "$ref": "#/$defs/Factor"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "prerequisites": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "remediation": {
+          "type": "string"
+        },
+        "rule_id": {
+          "type": "string"
+        },
+        "rule_version": {
+          "type": "string"
+        },
+        "score_version": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string"
+        },
+        "stable_subject": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "subjects": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "suppressed": {
+          "type": "boolean"
+        },
+        "suppression_reason": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "rule_id",
+        "rule_version",
+        "title",
+        "description",
+        "subject",
+        "subjects",
+        "stable_subject",
+        "severity",
+        "confidence",
+        "exposure",
+        "evidence",
+        "prerequisites",
+        "warnings",
+        "remediation",
+        "priority",
+        "score_version",
+        "factors",
+        "attack_path",
+        "coverage",
+        "suppressed"
+      ],
+      "type": "object"
+    },
+    "Graph": {
+      "additionalProperties": false,
+      "properties": {
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/Node"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "stats": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GraphStats"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "type": "object"
+    },
+    "GraphStats": {
+      "additionalProperties": false,
+      "properties": {
+        "authz_candidates": {
+          "type": "integer"
+        },
+        "authz_edges_truncated": {
+          "type": "boolean"
+        },
+        "authz_evaluated": {
+          "type": "integer"
+        },
+        "authz_omitted": {
+          "type": "integer"
+        },
+        "cancelled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "authz_candidates",
+        "authz_evaluated"
+      ],
+      "type": "object"
+    },
+    "Host": {
+      "additionalProperties": false,
+      "properties": {
+        "architecture": {
+          "type": "string"
+        },
+        "boot_id": {
+          "type": "string"
+        },
+        "distribution": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kernel": {
+          "type": "string"
+        },
+        "mount_namespace": {
+          "type": "string"
+        },
+        "network_namespace": {
+          "type": "string"
+        },
+        "os": {
+          "type": "string"
+        },
+        "pid_namespace": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "user_namespace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "boot_id",
+        "os",
+        "distribution",
+        "kernel",
+        "architecture",
+        "scope",
+        "pid_namespace",
+        "user_namespace",
+        "network_namespace"
+      ],
+      "type": "object"
+    },
+    "Interface": {
+      "additionalProperties": false,
+      "properties": {
+        "addresses": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "flags": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "index": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "index",
+        "addresses",
+        "flags",
+        "namespace"
+      ],
+      "type": "object"
+    },
+    "KernelControl": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "observed",
+            "not_observed",
+            "unknown",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "value",
+        "state",
+        "source"
+      ],
+      "type": "object"
+    },
+    "Mount": {
+      "additionalProperties": false,
+      "properties": {
+        "device": {
+          "type": "string"
+        },
+        "filesystem": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "optional": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "options": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "parent": {
+          "type": "integer"
+        },
+        "root": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "parent",
+        "device",
+        "root",
+        "target",
+        "options",
+        "optional",
+        "filesystem",
+        "source",
+        "namespace"
+      ],
+      "type": "object"
+    },
+    "Node": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "stable_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "stable_id",
+        "kind",
+        "label"
+      ],
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "assurance": {
+          "type": "integer"
+        },
+        "at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "collector": {
+          "type": "string"
+        },
+        "completeness": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "derived": {
+          "type": "boolean"
+        },
+        "error_code": {
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "freshness": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "integrity": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "os_scope": {
+          "type": "string"
+        },
+        "privilege": {
+          "type": "string"
+        },
+        "reason_code": {
+          "type": "string"
+        },
+        "redacted": {
+          "type": "boolean"
+        },
+        "resource_id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "observed",
+            "not_observed",
+            "unknown",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "key",
+        "state",
+        "source",
+        "collector",
+        "at",
+        "derived",
+        "redacted"
+      ],
+      "type": "object"
+    },
+    "Package": {
+      "additionalProperties": false,
+      "properties": {
+        "arch": {
+          "type": "string"
+        },
+        "distro": {
+          "type": "string"
+        },
+        "manager": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "release": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_version": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "manager"
+      ],
+      "type": "object"
+    },
+    "PlatformInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "arch": {
+          "type": "string"
+        },
+        "distro_family": {
+          "type": "string"
+        },
+        "distro_id": {
+          "type": "string"
+        },
+        "distro_version": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "hypervisor": {
+          "type": "string"
+        },
+        "init_system": {
+          "type": "string"
+        },
+        "is_host_root": {
+          "type": "boolean"
+        },
+        "kernel_version": {
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "package_manager": {
+          "type": "string"
+        },
+        "security_mechanisms": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "user_namespace_root": {
+          "type": "boolean"
+        },
+        "wsl_append_win_path": {
+          "enum": [
+            "observed",
+            "not_observed",
+            "unknown",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "wsl_automount": {
+          "enum": [
+            "observed",
+            "not_observed",
+            "unknown",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "wsl_automount_metadata": {
+          "enum": [
+            "observed",
+            "not_observed",
+            "unknown",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "wsl_interop": {
+          "enum": [
+            "observed",
+            "not_observed",
+            "unknown",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "wsl_systemd": {
+          "enum": [
+            "observed",
+            "not_observed",
+            "unknown",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "wsl_version": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "is_host_root",
+        "user_namespace_root"
+      ],
+      "type": "object"
+    },
+    "PolicySummary": {
+      "additionalProperties": false,
+      "properties": {
+        "failed_count": {
+          "type": "integer"
+        },
+        "inconclusive_count": {
+          "type": "integer"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "policy_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy_name",
+        "passed",
+        "failed_count",
+        "inconclusive_count"
+      ],
+      "type": "object"
+    },
+    "Principal": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "integrity_level": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "privileges": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "scheme": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "scheme",
+        "id"
+      ],
+      "type": "object"
+    },
+    "Process": {
+      "additionalProperties": false,
+      "properties": {
+        "capabilities": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "cgroups": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "container_hint": {
+          "type": "boolean"
+        },
+        "executable": {
+          "type": "string"
+        },
+        "executable_device": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "executable_inode": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fd_complete": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "identity": {
+          "$ref": "#/$defs/Credentials"
+        },
+        "name": {
+          "type": "string"
+        },
+        "namespaces": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "no_new_privs": {
+          "type": "integer"
+        },
+        "pid": {
+          "type": "integer"
+        },
+        "ppid": {
+          "type": "integer"
+        },
+        "principal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Principal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seccomp": {
+          "type": "integer"
+        },
+        "seccomp_filters": {
+          "type": "integer"
+        },
+        "service": {
+          "type": "string"
+        },
+        "socket_inodes": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "stable_id": {
+          "type": "string"
+        },
+        "start_time_ticks": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "stable_id",
+        "pid",
+        "ppid",
+        "start_time_ticks",
+        "name",
+        "executable",
+        "executable_inode",
+        "executable_device",
+        "identity",
+        "capabilities",
+        "namespaces",
+        "seccomp",
+        "seccomp_filters",
+        "no_new_privs",
+        "cgroups",
+        "socket_inodes",
+        "fd_complete",
+        "container_hint"
+      ],
+      "type": "object"
+    },
+    "Reassessment": {
+      "additionalProperties": false,
+      "properties": {
+        "boot_id": {
+          "type": "string"
+        },
+        "collectors": {
+          "items": {
+            "$ref": "#/$defs/CollectorReceipt"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "latest_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "original_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "original_status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "ERROR",
+            "NOT_ASSESSED"
+          ],
+          "type": "string"
+        },
+        "previous_status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "ERROR",
+            "NOT_ASSESSED"
+          ],
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "resource_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "scan_id": {
+          "type": "string"
+        },
+        "scanner_version": {
+          "type": "string"
+        },
+        "updated_status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "ERROR",
+            "NOT_ASSESSED"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "original_at",
+        "latest_at",
+        "scan_id",
+        "scanner_version",
+        "profile",
+        "original_status",
+        "previous_status",
+        "updated_status",
+        "collectors",
+        "evidence_ids",
+        "resource_ids"
+      ],
+      "type": "object"
+    },
+    "ResourceCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "applicable": {
+          "type": "integer"
+        },
+        "discovered": {
+          "type": "integer"
+        },
+        "evaluated": {
+          "type": "integer"
+        },
+        "omitted": {
+          "type": "integer"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "truncation_reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "discovered",
+        "applicable",
+        "evaluated"
+      ],
+      "type": "object"
+    },
+    "ResourceOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "resource_id": {
+          "type": "string"
+        },
+        "resource_name": {
+          "type": "string"
+        },
+        "resource_type": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "ERROR",
+            "NOT_ASSESSED"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource_id",
+        "resource_type",
+        "resource_name",
+        "status"
+      ],
+      "type": "object"
+    },
+    "RuntimeEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "boot_id": {
+          "type": "string"
+        },
+        "command_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "initial_namespace_pid": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "initial_namespace_ppid": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "initial_namespace_tid": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "namespace_flags": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "port": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "process_start_boot_ns": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "result": {
+          "type": "integer"
+        },
+        "schema": {
+          "const": "lasa.runtime/v1"
+        },
+        "static_subject": {
+          "type": "string"
+        },
+        "timestamp_boot_ns": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "uid": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "kind",
+        "boot_id",
+        "timestamp_boot_ns",
+        "process_start_boot_ns",
+        "initial_namespace_pid",
+        "initial_namespace_tid",
+        "uid",
+        "initial_namespace_ppid",
+        "command_name",
+        "result"
+      ],
+      "type": "object"
+    },
+    "Service": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "process": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "process",
+        "source"
+      ],
+      "type": "object"
+    },
+    "SignedManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "boot_id": {
+          "type": "string"
+        },
+        "collection_origin": {
+          "type": "string"
+        },
+        "evidence_digest": {
+          "type": "string"
+        },
+        "evidence_digest_schema": {
+          "type": "string"
+        },
+        "host_id": {
+          "type": "string"
+        },
+        "policy_fingerprint": {
+          "type": "string"
+        },
+        "policy_fingerprint_version": {
+          "type": "string"
+        },
+        "scan_id": {
+          "type": "string"
+        },
+        "schema": {
+          "type": "string"
+        },
+        "signed_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "evidence_digest",
+        "evidence_digest_schema",
+        "scan_id",
+        "host_id",
+        "collection_origin",
+        "signed_at"
+      ],
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "assessment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BaselineAssessment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "collection_fingerprint": {
+          "type": "string"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "completed": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "containers": {
+          "items": {
+            "$ref": "#/$defs/Container"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "control_results": {
+          "items": {
+            "$ref": "#/$defs/ControlResult"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "controls": {
+          "items": {
+            "$ref": "#/$defs/KernelControl"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "coverage": {
+          "items": {
+            "$ref": "#/$defs/Coverage"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "evaluations": {
+          "items": {
+            "$ref": "#/$defs/Evaluation"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "evidence_manifest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceManifest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/File"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "graph": {
+          "$ref": "#/$defs/Graph"
+        },
+        "historical_observations": {
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "host": {
+          "$ref": "#/$defs/Host"
+        },
+        "interfaces": {
+          "items": {
+            "$ref": "#/$defs/Interface"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "lost_runtime_events": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mounts": {
+          "items": {
+            "$ref": "#/$defs/Mount"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "packages": {
+          "items": {
+            "$ref": "#/$defs/Package"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlatformInfo"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "policy_summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolicySummary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "processes": {
+          "items": {
+            "$ref": "#/$defs/Process"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "profile": {
+          "type": "string"
+        },
+        "runtime_events": {
+          "items": {
+            "$ref": "#/$defs/RuntimeEvent"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "scan_id": {
+          "type": "string"
+        },
+        "scanner_version": {
+          "type": "string"
+        },
+        "schema": {
+          "const": "lasa.report/v1"
+        },
+        "services": {
+          "items": {
+            "$ref": "#/$defs/Service"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "sockets": {
+          "items": {
+            "$ref": "#/$defs/Socket"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "started": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "vuln_db": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VulnDBStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vulnerabilities": {
+          "items": {
+            "$ref": "#/$defs/Vulnerability"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "scanner_version",
+        "scan_id",
+        "started",
+        "completed",
+        "profile",
+        "host",
+        "processes",
+        "sockets",
+        "interfaces",
+        "mounts",
+        "files",
+        "services",
+        "containers",
+        "controls",
+        "observations",
+        "graph",
+        "findings",
+        "evaluations",
+        "runtime_events",
+        "lost_runtime_events",
+        "diagnostics",
+        "coverage",
+        "complete"
+      ],
+      "type": "object"
+    },
+    "Socket": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "exposure": {
+          "enum": [
+            "confirmed",
+            "potential",
+            "local",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "family": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "inode": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "owners": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "port": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "protocol",
+        "family",
+        "address",
+        "port",
+        "state",
+        "inode",
+        "namespace",
+        "owners",
+        "exposure"
+      ],
+      "type": "object"
+    },
+    "VulnDBStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "advisory_count": {
+          "type": "integer"
+        },
+        "age_hours": {
+          "type": "integer"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "distro_covered": {
+          "type": "boolean"
+        },
+        "feed_errors": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "future_timestamp": {
+          "type": "boolean"
+        },
+        "invalid_records": {
+          "type": "integer"
+        },
+        "partial": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "trust_model": {
+          "type": "string"
+        },
+        "unsupported_ranges": {
+          "type": "integer"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "withdrawn_count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "available",
+        "stale",
+        "distro_covered"
+      ],
+      "type": "object"
+    },
+    "Vulnerability": {
+      "additionalProperties": false,
+      "properties": {
+        "advisory_source": {
+          "type": "string"
+        },
+        "confinement": {
+          "type": "string"
+        },
+        "context_priority": {
+          "type": "integer"
+        },
+        "context_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "cvss_version": {
+          "type": "string"
+        },
+        "distro": {
+          "type": "string"
+        },
+        "ecosystem": {
+          "type": "string"
+        },
+        "epss_score": {
+          "type": "number"
+        },
+        "exposed_listeners": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "fixed_version": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "installed_version": {
+          "type": "string"
+        },
+        "known_exploited": {
+          "type": "boolean"
+        },
+        "package": {
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "remediation": {
+          "type": "string"
+        },
+        "restart_required": {
+          "type": "boolean"
+        },
+        "running_processes": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "runtime_state": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string"
+        },
+        "severity_source": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "package",
+        "installed_version",
+        "distro",
+        "ecosystem",
+        "severity",
+        "advisory_source"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/jasonachkar/lasa/schemas/report-v1.schema.json",
+  "$ref": "#/$defs/Snapshot",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LASA report v1"
+}
