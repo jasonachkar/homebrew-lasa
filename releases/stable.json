@@ -1,145 +1,145 @@
 {
   "schema": "lasa.release/v1",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "channel": "stable",
-  "published_at": "2026-12-29T00:59:52Z",
-  "source_revision": "5f85fe45dc1121a1e7d2c3e31707161d3924c12d",
-  "release_notes_url": "https://github.com/jasonachkar/lasa/releases/tag/v0.13.0",
+  "published_at": "2026-12-30T15:57:39Z",
+  "source_revision": "b68fd14530eac4644a0fa5c343ec702ffbd6f30c",
+  "release_notes_url": "https://github.com/jasonachkar/lasa/releases/tag/v0.14.0",
   "attestation_repo": "jasonachkar/lasa",
   "artifacts": [
     {
       "os": "linux",
       "arch": "amd64",
       "format": "tar.gz",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-linux-amd64.tar.gz",
-      "size": 8823016,
-      "sha256": "309491fc1bbb2cda7a5d21231febf186e27d20bf94b6693b469142b07a85da61",
-      "binary_sha256": "2d3adb069483cf7fa36e41a1227e168774b40dc067f98676995722d0115d395b"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-linux-amd64.tar.gz",
+      "size": 8869808,
+      "sha256": "4a2c20314266ac77a9e774c53c56a96e333abf52f86549408a35ec93811b8fd6",
+      "binary_sha256": "11b138af44a98fbc2372d03d458bdd298fb346d5a5c59b462496baa8904e1bc0"
     },
     {
       "os": "linux",
       "arch": "arm64",
       "format": "tar.gz",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-linux-arm64.tar.gz",
-      "size": 7915293,
-      "sha256": "e82f7a7a42c1a56dbe255b3e810aa69300002fc52d6af81ae35c64970b781153",
-      "binary_sha256": "ac33eab8287c405cefbfe1f79a987633dbd9dbeef6a3eef5e2954ba0ae644207"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-linux-arm64.tar.gz",
+      "size": 7956968,
+      "sha256": "94d7c3dc68f5ff39bdebe45e6c4375b813853947b76010d3fae4af74c64a1d42",
+      "binary_sha256": "d2f30b36c66dfa8f16378524b3c8f3920b9144ee6bafd273c7149c7e3fe8c760"
     },
     {
       "os": "linux",
       "arch": "amd64",
       "format": "binary",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-linux-amd64",
-      "size": 25170044,
-      "sha256": "2d3adb069483cf7fa36e41a1227e168774b40dc067f98676995722d0115d395b"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-linux-amd64",
+      "size": 25276540,
+      "sha256": "11b138af44a98fbc2372d03d458bdd298fb346d5a5c59b462496baa8904e1bc0"
     },
     {
       "os": "linux",
       "arch": "arm64",
       "format": "binary",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-linux-arm64",
-      "size": 22282364,
-      "sha256": "ac33eab8287c405cefbfe1f79a987633dbd9dbeef6a3eef5e2954ba0ae644207"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-linux-arm64",
+      "size": 22413436,
+      "sha256": "d2f30b36c66dfa8f16378524b3c8f3920b9144ee6bafd273c7149c7e3fe8c760"
     },
     {
       "os": "linux",
       "arch": "amd64",
       "format": "deb",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa_0.13.0_amd64.deb",
-      "size": 7142868,
-      "sha256": "499071f6d196ec81fa0b8ef86ca05bb8059cb95d58fe792b63c5027c458a9b2c"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa_0.14.0_amd64.deb",
+      "size": 7180872,
+      "sha256": "c0785e591f54fa67600a3823249f544ce5e9e8898a382814f0e3d2c40cd3aa9a"
     },
     {
       "os": "linux",
       "arch": "arm64",
       "format": "deb",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa_0.13.0_arm64.deb",
-      "size": 6370332,
-      "sha256": "99ea1319d2b6387a68d88e8c28c46e87e41d4c5a6e27ea50be694d5dbd7383d0"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa_0.14.0_arm64.deb",
+      "size": 6411376,
+      "sha256": "e2ce1195299d58fc9306de39df2da90e6fd278fb2d7eb2209ff63ca3e38a1763"
     },
     {
       "os": "linux",
       "arch": "amd64",
       "format": "rpm",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-1.x86_64.rpm",
-      "size": 8764240,
-      "sha256": "180e955b415224c2c1188dc2804a2254d2203451aa9138dd84a2e8eea1224f41"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-1.x86_64.rpm",
+      "size": 8807620,
+      "sha256": "1c1451ebb8f95f35e04a026f291e862c363c20c253762b4f19a84fecd7243c52"
     },
     {
       "os": "linux",
       "arch": "arm64",
       "format": "rpm",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-1.aarch64.rpm",
-      "size": 7888935,
-      "sha256": "024a49a3845feb9d267cb72b28df7e6001b07a4f11eabad72916f88cf6fcbccc"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-1.aarch64.rpm",
+      "size": 7930088,
+      "sha256": "bc2176d27fa60b7d43b59862e2d9dfcedb844f04516a2ff57794a20c8e74c31c"
     },
     {
       "os": "linux",
       "arch": "amd64",
       "format": "pkg.tar.zst",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-1-x86_64.pkg.tar.zst",
-      "size": 7127056,
-      "sha256": "6883f79a1472adb6b1fa514767452ee12f1a00ad1b662fcb8afbaa75e1d98bfd"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-1-x86_64.pkg.tar.zst",
+      "size": 7164677,
+      "sha256": "c562f50e330c11850cd2b2c87f7124157f04d1c2c326c9bfd92650d268152ef0"
     },
     {
       "os": "linux",
       "arch": "arm64",
       "format": "pkg.tar.zst",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-1-aarch64.pkg.tar.zst",
-      "size": 6363458,
-      "sha256": "288457aa1e65cae10c95ab8e32f51d73a483d21fc5391fb76d6a082952fc7b65"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-1-aarch64.pkg.tar.zst",
+      "size": 6398509,
+      "sha256": "7fc6813d2d6d056ea7ac1ac7eef49be0285b5a57d0107b0b0ef55b029b1ffa3b"
     },
     {
       "os": "linux",
       "arch": "amd64",
       "format": "apk",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-r0-x86_64.apk",
-      "size": 8751841,
-      "sha256": "a8c3bacd40846cab32d931171833eb730143dd8e2d4f8ffbadc5eccc1fb5407a"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-r0-x86_64.apk",
+      "size": 8795389,
+      "sha256": "a50f6abde39d6dfa1e6779b6af45b8b9995c54a642a2dce7f19a3a3bed2e5a6d"
     },
     {
       "os": "linux",
       "arch": "arm64",
       "format": "apk",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-r0-aarch64.apk",
-      "size": 7877679,
-      "sha256": "a8abde285b52beec64828f57c2590556e843fe59e3d36cfa70fb83d9392092d5"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-r0-aarch64.apk",
+      "size": 7918735,
+      "sha256": "e3a76a51d36fb59d48df5b00e3d9aedb3877ed6880bd9ce744fcde80b4d45625"
     },
     {
       "os": "darwin",
       "arch": "arm64",
       "format": "tar.gz",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-darwin-arm64.tar.gz",
-      "size": 7498195,
-      "sha256": "90076aec8d64c0816b1b87d443dabb901c069c95bb82103052161c7421c70f1b",
-      "binary_sha256": "0e4d5e5d7a4ebf7f9b3a9ed73429bb10f7a10dd93afad92eb09ffc76d991fc2b"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-darwin-arm64.tar.gz",
+      "size": 7547931,
+      "sha256": "349bfdb4c98ba03cfb8a5c8e5e7b3d7fb48259f832c308513cabbd4ce8b037b5",
+      "binary_sha256": "5c6fe0c470c29808464ff11d867bb5377b3754987db78c2eec99eba23ff31ce6"
     },
     {
       "os": "darwin",
       "arch": "arm64",
       "format": "binary",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-darwin-arm64",
-      "size": 21028914,
-      "sha256": "0e4d5e5d7a4ebf7f9b3a9ed73429bb10f7a10dd93afad92eb09ffc76d991fc2b"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-darwin-arm64",
+      "size": 21213666,
+      "sha256": "5c6fe0c470c29808464ff11d867bb5377b3754987db78c2eec99eba23ff31ce6"
     },
     {
       "os": "windows",
       "arch": "amd64",
       "format": "zip",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-windows-amd64.zip",
-      "size": 8168496,
-      "sha256": "20e6c74fe55a4f7d0e4149e7ae37ac4ba2fd41002b9a921ac141d47039662978",
-      "binary_sha256": "27fd09854fbcc45e2ea4a719d633e3960982dcfbedf85d52e2300fcbc9f76ea3"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-windows-amd64.zip",
+      "size": 8190234,
+      "sha256": "439c593fc7928f54c5ddc2d8efe2599aa41f0f5e34a09481c652fdc44ba4c1eb",
+      "binary_sha256": "208cd5a4d2891a65f8445f7243746037359c45cf852b45403de3f74a5c7c3bbb"
     },
     {
       "os": "windows",
       "arch": "amd64",
       "format": "binary",
-      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/lasa-0.13.0-windows-amd64.exe",
-      "size": 23891968,
-      "sha256": "27fd09854fbcc45e2ea4a719d633e3960982dcfbedf85d52e2300fcbc9f76ea3"
+      "url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/lasa-0.14.0-windows-amd64.exe",
+      "size": 23945216,
+      "sha256": "208cd5a4d2891a65f8445f7243746037359c45cf852b45403de3f74a5c7c3bbb"
     }
   ],
-  "checksums_url": "https://github.com/jasonachkar/lasa/releases/download/v0.13.0/SHA256SUMS",
-  "checksums_sha256": "ccba328beb204ccb4a4332fea84cda5a9b105bc6c91b75c6aa6d3125db075cb5"
+  "checksums_url": "https://github.com/jasonachkar/lasa/releases/download/v0.14.0/SHA256SUMS",
+  "checksums_sha256": "6984bf4aba62cb3c05fcad132bb2370aba24317c073bf51f736aecfc4851a0d4"
 }
